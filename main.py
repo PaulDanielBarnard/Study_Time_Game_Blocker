@@ -49,14 +49,21 @@ def main():
     ]
     
     print("Study protection active - Game blocking enabled")
-    print("Press Ctrl+C to stop")
-    
-    try:
-        while True:
-            stop_games(game_processes)
-            time.sleep(2)  # Check every 2 seconds
-    except KeyboardInterrupt:
-        print("\nStudy protection disabled")
+    study_time = input("Enter study duration in minutes (or press Enter for indefinite): ")
+    if study_time.strip().isdigit():
+        duration = int(study_time.strip()) * 60  # Convert to seconds
+        end_time = time.time() + duration
+        print(f"Study session started for {study_time.strip()} minutes.")
+        print("Press Ctrl+C to stop, for emergencies only")
+        try:
+            while time.time() < end_time:
+                stop_games(game_processes)
+                time.sleep(2)  # Check every 2 seconds
+        except KeyboardInterrupt:
+            print("\nStudy protection disabled")
+            return
+        
+        print("Study session ended. You can now play games.")
         return
 
 if __name__ == "__main__":
